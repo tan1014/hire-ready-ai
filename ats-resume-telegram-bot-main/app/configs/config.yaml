@@ -1,0 +1,66 @@
+system:
+  name: "Multimodal Document Intelligence System"
+  version: "2.0.0"
+  environment: "production"
+
+ocr:
+  trocr:
+    model_name: "microsoft/trocr-base-printed"
+    max_length: 512
+  donut:
+    model_name: "naver-clova-ix/donut-base-finetuned-docvqa"
+    task_prompt: "<s_docvqa><s_question>Extract all structured text from this resume.</s_question><s_answer>"
+
+document_understanding:
+  layoutlmv3:
+    model_name: "microsoft/layoutlmv3-base"
+    num_labels: 9
+    labels:
+      - "HEADER"
+      - "EDUCATION"
+      - "EXPERIENCE"
+      - "PROJECTS"
+      - "SKILLS"
+      - "CERTIFICATIONS"
+      - "ACHIEVEMENTS"
+      - "LANGUAGES"
+      - "PUBLICATIONS"
+
+vlm:
+  qwen2_vl:
+    model_name: "Qwen/Qwen2-VL-7B-Instruct"
+    torch_dtype: "float16"
+
+embeddings:
+  bge:
+    model_name: "BAAI/bge-large-en-v1.5"
+    dimension: 1024
+  e5:
+    model_name: "intfloat/e5-large-v2"
+    dimension: 1024
+
+vector_db:
+  index_type: "FlatL2"
+  metric: "cosine"
+
+training:
+  peft:
+    lora_r: 16
+    lora_alpha: 32
+    lora_dropout: 0.05
+    target_modules: ["q_proj", "k_proj", "v_proj", "o_proj"]
+  hyperparameters:
+    learning_rate: 0.0002
+    warmup_ratio: 0.03
+    lr_scheduler_type: "cosine"
+    weight_decay: 0.01
+
+evaluation:
+  metrics:
+    - "bleu"
+    - "rouge"
+    - "bertscore"
+    - "cer"
+    - "wer"
+    - "latency_ms"
+    - "memory_mb"

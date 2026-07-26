@@ -1,0 +1,53 @@
+# Core PyTorch & Deep Learning
+torch
+torchvision
+transformers
+accelerate
+peft
+bitsandbytes
+datasets
+safetensors
+
+# Vision & OCR & Document AI
+Pillow
+pdf2image
+pdfplumber
+python-docx
+fpdf2
+timm
+
+# Embeddings & Vector Search
+sentence-transformers
+faiss-cpu
+numpy
+scikit-learn
+
+# Evaluation & Metrics
+sacrebleu
+rouge-score
+bert-score
+nltk
+
+# Experiment Tracking
+wandb
+mlflow
+
+# Backend & API
+fastapi
+uvicorn
+pydantic
+pydantic-settings
+python-multipart
+
+# Frontend & UI
+gradio
+
+# Config & Utilities
+pyyaml
+requests
+tqdm
+
+# Testing
+pytest
+pytest-asyncio
+httpx

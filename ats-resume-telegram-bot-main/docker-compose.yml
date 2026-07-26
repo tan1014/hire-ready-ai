@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.api
+    container_name: document_intelligence_api
+    ports:
+      - "8000:8000"
+    environment:
+      - DEVICE=cuda
+      - LOAD_IN_4BIT=true
+    volumes:
+      - ./checkpoints:/app/checkpoints
+    restart: unless-stopped
+
+  ui:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.ui
+    container_name: document_intelligence_ui
+    ports:
+      - "7860:7860"
+    environment:
+      - DEVICE=cuda
+    depends_on:
+      - api
+    restart: unless-stopped
